@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffd6e7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: float 6s infinite ease-in;
+      opacity: 0.7;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-600px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 18px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+    }
+
+    .name {
+      font-size: 32px;
+      font-weight: bold;
+      color: #ff2e92;
+      margin-bottom: 10px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: #ff4d6d;
+      font-weight: normal;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background: #2ecc71;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ff7675;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hearts -->
+  <div class="heart" style="left:10%; animation-delay:0s;"></div>
+  <div class="heart" style="left:30%; animation-delay:2s;"></div>
+  <div class="heart" style="left:50%; animation-delay:4s;"></div>
+  <div class="heart" style="left:70%; animation-delay:1s;"></div>
+  <div class="heart" style="left:90%; animation-delay:3s;"></div>
+
+  <div class="card">
+    <div class="name">Liyana</div>
+
+    <img id="valImg" src="NAILONG 1.gif" alt="Valentine Image">
+
+    <h2 id="text">Will you be my Valentine? 💕</h2>
+
+    <div class="buttons" id="buttons">
+      <button id="yesBtn" onclick="yesClicked()">Yes! 💖</button>
+      <button id="noBtn" onclick="noClicked()">No?</button>
+    </div>
+  </div>
+
+  <script>
+    let noClicks = 0;
+    let yesScale = 1;
+    let noScale = 1;
+
+    function noClicked() {
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+
+      noClicks++;
+
+      if (noClicks === 1) {
+        noBtn.textContent = "Are you sure?";
+      }
+
+      noScale -= 0.2;
+      noBtn.style.transform = `scale(${Math.max(noScale, 0.4)})`;
+
+      yesScale += 0.3;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    function yesClicked() {
+      document.getElementById("valImg").src = "NAILONG 2.gif";
+      document.getElementById("text").textContent = "YESSS I KNEW IT 💖";
+      document.getElementById("buttons").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
